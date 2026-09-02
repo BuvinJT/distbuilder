@@ -71,7 +71,7 @@ setup (
 	packages=[ "distbuilder" ],
 	install_requires=[		  
           "six"           
-		, "PyInstaller"   
+		, "PyInstaller==4.10" # workaround, 5.x breaks compatibility (note: 4.10 requires Python <= 3.10)
 		, "argparse"        
         , "opy_distbuilder>=0.9.1.1" # workaround, as 0.9.2.X is still in dev...
 		#, "opy_distbuilder>=0.9.2.2"  
