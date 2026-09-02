@@ -2,7 +2,9 @@ from distbuilder import util
 from distbuilder.util import * # @UnusedWildImport
 
 QT_IFW_DEFAULT_VERSION = "3.2.2"
-QT_IFW_DOWNLOAD_URL_BASE = "https://download.qt.io/official_releases/qt-installer-framework"
+# Qt hosts current QtIFW releases in "official_releases" and prior versions
+# (including the 3.x line used here) in "archive"
+QT_IFW_DOWNLOAD_URL_BASE = "https://download.qt.io/archive/qt-installer-framework"
 QT_IFW_DOWNLOAD_FILE_WINDOWS = "QtInstallerFramework-win-x86.exe"
 QT_IFW_DOWNLOAD_FILE_MACOS   = "QtInstallerFramework-mac-x64.dmg"
 QT_IFW_DOWNLOAD_FILE_LINUX   = "QtInstallerFramework-linux-x64.run"
