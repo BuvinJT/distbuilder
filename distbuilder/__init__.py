@@ -147,7 +147,12 @@ from distbuilder.util import(
     , IS_LINUX 
     , IS_MACOS 
     , PY2 
-    , PY3 
+    , PY3
+    , PY_MAJOR
+    , PY_MINOR
+    , PY_MICRO
+    , PY_RELEASE_LEVEL
+    , PY_SERIAL
     , BIT_CONTEXT 
     , IS_32_BIT_CONTEXT 
     , IS_64_BIT_CONTEXT 

@@ -2,7 +2,7 @@ from setuptools import setup
 
 # PRE-SETUP SUPPORT OPERATIONS
 # -----------------------------------------------------------------------------   
-import os, platform
+import os, platform, sys
 
 # get __version__ value and readme text
 exec( open('distbuilder/_version.py').read() ) 
@@ -35,7 +35,18 @@ IS_LINUX   = __plat == "Linux"
 __PLAT_RES_DIR_NAMES = { "Windows":"windows", "Darwin":"macos", "Linux":"linux" }
 __PLAT_RES_DIR_NAME  = __PLAT_RES_DIR_NAMES[ __plat ] 
 __PLAT_RES_EXCLUDE_DIR_NAMES = [ n for _,n in __PLAT_RES_DIR_NAMES.items() 
-                                 if n != __PLAT_RES_DIR_NAME ]  
+                                 if n != __PLAT_RES_DIR_NAME ]
+
+PY_MAJOR, PY_MINOR, PY_MICRO, _, _ = sys.version_info
+
+PY_INSTALLER_VERSIONS = {
+    2.7:"==3.6",
+    3.10:"==4.10",
+    None:""
+} # Key is float of version, value is pinned PyInstaller
+PY_INSTALLER_KEY = None if PY_MAJOR >= 3 and PY_MINOR >= 11 else float(f"{PY_MAJOR}.{PY_MINOR}")
+PY_INSTALLER_PACKAGE = "PyInstaller{}".format(PY_INSTALLER_VERSIONS[PY_INSTALLER_KEY])
+
 conditional_resources=[]
 for dirname in __RESOURCE_SUBDIR_NAMES:
     conditional_resources.extend( package_file_paths( 
@@ -70,8 +81,8 @@ setup (
     ],    
 	packages=[ "distbuilder" ],
 	install_requires=[		  
-          "six"           
-		, "PyInstaller==4.10" # workaround, 5.x breaks compatibility (note: 4.10 requires Python <= 3.10)
+          "six"
+		, PY_INSTALLER_PACKAGE
 		, "argparse"        
         , "opy_distbuilder>=0.9.1.1" # workaround, as 0.9.2.X is still in dev...
 		#, "opy_distbuilder>=0.9.2.2"  
