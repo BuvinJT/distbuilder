@@ -7,7 +7,8 @@ from six import( PY2, PY3, string_types,
 from six.moves import urllib
 from sys import( argv, stdout, stderr, exit, 
     executable as PYTHON_PATH, path as sysPath,
-    version as sysVersion  # @UnusedImport
+    version as sysVersion,  # @UnusedImport
+    version_info as sysVersionInfo,
 )
 from os import( system, sep as PATH_DELIM, 
     remove as removeFile, 
@@ -58,6 +59,8 @@ __plat = platform.system()
 IS_WINDOWS = __plat == "Windows"
 IS_LINUX   = __plat == "Linux"
 IS_MACOS   = __plat == "Darwin"
+
+PY_MAJOR, PY_MINOR, PY_MICRO, PY_RELEASE_LEVEL, PY_SERIAL = sysVersionInfo
 
 # over simplified - see https://stackoverflow.com/questions/45125516/possible-values-for-uname-m
 __arch = platform.machine()
