@@ -49,6 +49,7 @@ def qmakeMasterConfigFactory( args=None ):
     f.isGui               = args.gui
     f.iconFilePath        = args.icon    
     f.setupName           = args.setupName
+    f.isSilentSetup       = args.silent
 
     f.productName         = args.title
     f.description         = args.descr
@@ -119,6 +120,8 @@ def qmakeArgParser():
                          help="setup name" )   
     parser.add_argument( "-e", "--exeName", default=None, 
                          help="executable REname" )
+    parser.add_argument( "--silent", default=False, action='store_true', 
+                         help="build a silent installer" )
 
     # meta info / product branding
     parser.add_argument( "-t", "--title", default="?", 
