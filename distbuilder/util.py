@@ -45,11 +45,17 @@ from struct import calcsize
 import base64  # @UnusedImport
 from operator import attrgetter, itemgetter # @UnusedImport 
 from copy import copy, deepcopy # @UnusedImport
-from distutils.sysconfig import get_python_lib
+try: from distutils.sysconfig import get_python_lib
+except ImportError:
+    from sysconfig import get_paths as _get_paths
+    def get_python_lib(): return _get_paths()["purelib"]
 import xml.etree.ElementTree as ET # @UnusedImport
 from xml.dom import minidom # @UnusedImport
-try:    from configparser import RawConfigParser,ConfigParser,SafeConfigParser  # @UnusedImport
-except: from ConfigParser import RawConfigParser,ConfigParser,SafeConfigParser  # @UnusedImport @UnresolvedImport @Reimport 
+try:
+    from configparser import RawConfigParser,ConfigParser  # @UnusedImport
+    try: from configparser import SafeConfigParser  # @UnusedImport
+    except ImportError: SafeConfigParser = ConfigParser  # removed in Python 3.12
+except ImportError: from ConfigParser import RawConfigParser,ConfigParser,SafeConfigParser  # @UnusedImport @UnresolvedImport @Reimport 
 from io import StringIO # @UnusedImport
 
 from distbuilder.log import Logger, isLogging
