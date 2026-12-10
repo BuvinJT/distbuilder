@@ -4716,6 +4716,8 @@ Component.prototype.%s = function(){
                                 isGui=True ):        
         if command is None :
             command = '"{0}/{1}"'.format( exeDir, normBinaryName( exeName ))
+        elif not command.startswith('"') :
+            command = _QtIfwScript.quote( command )
         if args and len(args) > 0 : command += " " + ' '.join(args)            
         command = command.replace('"','\\"').replace( 
             QT_IFW_ASKPASS_PLACEHOLDER, 
