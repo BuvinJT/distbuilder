@@ -1903,10 +1903,25 @@ if IS_LINUX:
     ]
     _ASKPASS_ENV_VAR="SUDO_ASKPASS"
     __askpassSv=None
+
+    __SUDO_CMD          = "sudo"
+    __SUDO_NO_PROMPT    = "-n"
+    __SUDO_FOUND_TEST   = "true"
+
+    def _isPasswordlessSudo():
+        try:
+            check_call( [__SUDO_CMD, __SUDO_NO_PROMPT, __SUDO_FOUND_TEST], 
+                        stdout=DEVNULL, stderr=DEVNULL )
+            return True
+        except: return False
+
     def _assertAskPassAvailable( askpassPath=None ):
         # if running in a standard tty context, or if
         # the user has root access, there is no need to do this
         if stdout.isatty() or geteuid() == 0: return
+
+        # passwordless sudo (e.g. in CI) never prompts, so it needs no askpass
+        if _isPasswordlessSudo(): return
              
         # if the askpass env var is already defined, just use that
         askpass = getEnv( _ASKPASS_ENV_VAR )
