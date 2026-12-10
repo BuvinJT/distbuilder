@@ -67,6 +67,8 @@ class PyInstallerConfig:
                 p = util._optLocalBinPath( PYINST_BIN_NAME )                
         else : p = None
         if p is None or not exists(p):
+            p = joinPath( dirPath( PYTHON_PATH ), PYINST_BIN_NAME )
+        if p is None or not exists(p):
             self.pyInstallerPath = PYINST_BIN_NAME
             self.pyInstallerMakeSpecPath = PYINST_MAKESPEC_BIN_NAME
         else :
