@@ -189,6 +189,12 @@ class PyInstallerConfig:
                   windowedSwitch, adminSwitch, iconSpec, versionSpec,
                   pathsSpec, importsSpec, dataSpec, binarySpec,
                   self.otherPyInstArgs, entryPointSpec, specFileSpec )
+        # When building from a .spec file, only pass the build-time options.
+        # The spec was already generated (by pyi-makespec) using the options 
+        # above, so it contains them. PyInstaller 6+ will error if they are 
+        # repeated alongside a spec.
+        if specFileSpec: 
+            tokens = ( distSpec, self.otherPyInstArgs, specFileSpec )
         return ' '.join( (('%s ' * len(tokens)) % tokens).split() )         
 
     def _absPath( self, path ): return absPath( path, self.sourceDir )
