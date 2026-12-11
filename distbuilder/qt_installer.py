@@ -4715,8 +4715,11 @@ Component.prototype.%s = function(){
                                 pngPath=None,
                                 isGui=True ):
         unquoted_bin_path = '{0}/{1}'.format( exeDir, normBinaryName(exeName) )
-        if command is None or command==unquoted_bin_path:
+        unquoted_wrapper_path = '{0}.sh'.format(unquoted_bin_path)
+        if command is None:
             command = '"{0}"'.format( unquoted_bin_path )
+        elif command==unquoted_bin_path or command==unquoted_wrapper_path:
+            command = '"{0}"'.format( command )
         if args and len(args) > 0 : command += " " + ' '.join(args)
         command = command.replace('"','\\"').replace( 
             QT_IFW_ASKPASS_PLACEHOLDER, 
