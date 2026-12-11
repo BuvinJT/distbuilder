@@ -4716,8 +4716,6 @@ Component.prototype.%s = function(){
                                 isGui=True ):        
         if command is None :
             command = '"{0}/{1}"'.format( exeDir, normBinaryName( exeName ))
-        elif not command.startswith('"') :
-            command = _QtIfwScript.quote( command )
         if args and len(args) > 0 : command += " " + ' '.join(args)            
         command = command.replace('"','\\"').replace( 
             QT_IFW_ASKPASS_PLACEHOLDER, 
@@ -5704,6 +5702,11 @@ osascript -e "do shell script \\\"${shscript}\\\" with administrator privileges"
         else:
             self._runProgram = joinPathQtIfw( self.exeDir, self.exeName )            
             self._shortcutCmd = self._runProgram
+
+        # The target dir is resolved at install time and may contain spaces. 
+        # These are invalid in a Linux desktop entry's Exec unless quoted.
+        if IS_LINUX:
+            self._shortcutCmd = _QtIfwScript.quote( self._shortcutCmd )
             
         if self.args : 
             self._runProgArgs = self.args
