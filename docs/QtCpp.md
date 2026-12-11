@@ -475,6 +475,25 @@ sub directory called "docs" and would rename the file "help.txt".
 You may, of course, add resources to the package from within the Python build script,
 rather than passing that in from an external source in this manner.    
 
+### outDir
+
+The `--outDir` switch (or `-o` for short) defines the directory the finished setup 
+will be placed in.  By default, the setup is produced alongside the build script. Use
+this when you need the setup moved to an alternate directory.
+
+Example:
+
+	-o "/path/to/published/artifacts"
+
+### silent
+
+The `--silent` switch builds a "silent" setup, which installs without displaying the 
+GUI wizard. That is useful for running the installer on headless servers, in automated
+CI/CD pipelines, or in batch jobs where many programs are installed into an environment.
+
+Note: If you need both a standard and a silent setup, run the 
+package script twice, giving each a distinct `--setupName`.
+
 ### exeName
 
 In some contexts, it is desirable to rename the exe which was built by QMake, when it

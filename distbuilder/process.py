@@ -81,8 +81,9 @@ class ConfigFactory:
         self.opyPatches    = None
         
         # For Installers: applied via "master" factories        
-        self.isSilentSetup = False
-        self.setupName     = DEFAULT_SETUP_NAME
+        self.isSilentSetup    = False
+        self.setupName        = DEFAULT_SETUP_NAME
+        self.setupDestDirPath = None
         
         self.ifwDefDirPath = None        
         self.ifwPackages   = None
@@ -770,6 +771,9 @@ class _BuildInstallerProcess( _DistBuildProcessBase ):
             self.setupPath = moveToDesktop( self.setupPath )
         elif self.isHomeDirTarget :
             self.setupPath = moveToHomeDir( self.setupPath )    
+        elif self.configFactory.setupDestDirPath :
+            self.setupPath = moveToDir( self.setupPath, 
+                                        self.configFactory.setupDestDirPath )
         if self.isInstallTest or self.isAutoInstallTest:            
             if self.isVerboseInstallTest:
                 verboseArgs = ( [QT_IFW_SILENT_DEBUG_SWITCH] 

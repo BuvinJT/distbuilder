@@ -49,6 +49,8 @@ def qmakeMasterConfigFactory( args=None ):
     f.isGui               = args.gui
     f.iconFilePath        = args.icon    
     f.setupName           = args.setupName
+    f.isSilentSetup       = args.silent
+    f.setupDestDirPath    = args.outDir
 
     f.productName         = args.title
     f.description         = args.descr
@@ -104,6 +106,8 @@ def qmakeArgParser():
                          help="project (root) source directory" )
     parser.add_argument( "-q", "--qmlDir", default=None, 
                          help="QML source directory" )
+    parser.add_argument( "-o", "--outDir", default=None, 
+                         help="directory to place the setup in" )
     parser.add_argument( "-i", "--icon", default=None, 
                          help="icon path" )
     parser.add_argument( "-r", "--resource", default=[], action="append", 
@@ -119,6 +123,8 @@ def qmakeArgParser():
                          help="setup name" )   
     parser.add_argument( "-e", "--exeName", default=None, 
                          help="executable REname" )
+    parser.add_argument( "--silent", default=False, action='store_true', 
+                         help="build a silent installer" )
 
     # meta info / product branding
     parser.add_argument( "-t", "--title", default="?", 

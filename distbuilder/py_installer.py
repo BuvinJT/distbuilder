@@ -67,6 +67,8 @@ class PyInstallerConfig:
                 p = util._optLocalBinPath( PYINST_BIN_NAME )                
         else : p = None
         if p is None or not exists(p):
+            p = joinPath( dirPath( PYTHON_PATH ), PYINST_BIN_NAME )
+        if p is None or not exists(p):
             self.pyInstallerPath = PYINST_BIN_NAME
             self.pyInstallerMakeSpecPath = PYINST_MAKESPEC_BIN_NAME
         else :
@@ -185,10 +187,19 @@ class PyInstallerConfig:
             adminSwitch = "--uac-admin" if self.isAutoElevated else ""
         else : versionSpec = adminSwitch = ""
 
-        tokens = (nameSpec, distSpec, oneFileSwitch, 
-                  windowedSwitch, adminSwitch, iconSpec, versionSpec,
-                  pathsSpec, importsSpec, dataSpec, binarySpec,
-                  self.otherPyInstArgs, entryPointSpec, specFileSpec )
+        # When building from a .spec file with PyInstaller 5+, only pass the 
+        # build-time options. The spec was already generated (by pyi-makespec) 
+        # using the options above, so it contains them, and PyInstaller 5+ 
+        # will error if they are repeated alongside a spec. Older versions 
+        # are left as is.
+        isV5orNewer = PyInstallerMajorVer() >= 5
+        if specFileSpec and isV5orNewer:
+            tokens = ( distSpec, self.otherPyInstArgs, specFileSpec )
+        else:
+            tokens = ( nameSpec, distSpec, oneFileSwitch, 
+                       windowedSwitch, adminSwitch, iconSpec, versionSpec,
+                       pathsSpec, importsSpec, dataSpec, binarySpec,
+                       self.otherPyInstArgs, entryPointSpec, specFileSpec )
         return ' '.join( (('%s ' * len(tokens)) % tokens).split() )         
 
     def _absPath( self, path ): return absPath( path, self.sourceDir )

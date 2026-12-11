@@ -4713,10 +4713,14 @@ Component.prototype.%s = function(){
                                 exeDir=QT_IFW_TARGET_DIR,                          
                                 wrkDir=QT_IFW_TARGET_DIR, 
                                 pngPath=None,
-                                isGui=True ):        
-        if command is None :
-            command = '"{0}/{1}"'.format( exeDir, normBinaryName( exeName ))
-        if args and len(args) > 0 : command += " " + ' '.join(args)            
+                                isGui=True ):
+        unquoted_bin_path = '{0}/{1}'.format( exeDir, normBinaryName(exeName) )
+        unquoted_wrapper_path = '{0}.sh'.format(unquoted_bin_path)
+        if command is None:
+            command = '"{0}"'.format( unquoted_bin_path )
+        elif command==unquoted_bin_path or command==unquoted_wrapper_path:
+            command = '"{0}"'.format( command )
+        if args and len(args) > 0 : command += " " + ' '.join(args)
         command = command.replace('"','\\"').replace( 
             QT_IFW_ASKPASS_PLACEHOLDER, 
             '" + ' + _QtIfwScript.lookupValue( QT_IFW_ASKPASS_KEY ) + ' + "' )                        
@@ -5702,7 +5706,7 @@ osascript -e "do shell script \\\"${shscript}\\\" with administrator privileges"
         else:
             self._runProgram = joinPathQtIfw( self.exeDir, self.exeName )            
             self._shortcutCmd = self._runProgram
-            
+
         if self.args : 
             self._runProgArgs = self.args
             self._shortcutArgs = [ 
