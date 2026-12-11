@@ -144,7 +144,7 @@ CONFIG(package){  # detect the "package" build configuration
     win32-msvc*: packageCmd += -b msvc
     win32-g++:   packageCmd += -b mingw
 
-    # Optionally place the setup in a specific directory
+    # Optionally place the setup in an alternate directory
     #packageCmd += -o $$quot( $$clean_path( $${OUT_PWD}/setup ) )
 
     # Optionally build a silent setup

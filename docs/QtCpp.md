@@ -478,19 +478,18 @@ rather than passing that in from an external source in this manner.
 ### outDir
 
 The `--outDir` switch (or `-o` for short) defines the directory the finished setup 
-is placed in.  By default, the setup is produced alongside the package script.  Use 
-this when you need the setup in a predictable location, such as a build directory, 
-or a folder a CI job collects artifacts from.  
+will be placed in.  By default, the setup is produced alongside the build script. Use
+this when you need the setup moved to an alternate directory.
 
 Example:
 
-	-o "/path/to/build/package"
+	-o "/path/to/published/artifacts"
 
 ### silent
 
 The `--silent` switch builds a "silent" setup, which installs without displaying the 
-GUI wizard.  That is useful for automated contexts, such as running the installer 
-within a CI job.  
+GUI wizard. That is useful for running the installer on headless servers, in automated
+CI/CD pipelines, or in batch jobs where many programs are installed into an environment.
 
 Note: If you need both a standard and a silent setup, run the 
 package script twice, giving each a distinct `--setupName`.
