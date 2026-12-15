@@ -9405,7 +9405,6 @@ PKG_MGR_ERR_MSG = "No compatible package manager installed."
 TEMP_PKG_DEPENDENCIES = { 
       "xvfb"       : [ "xvfb", "Xvfb" ]
     , "fontconfig" : [ "fontconfig", "libfontconfig1" ]
-    , "libxkbcommon-x11" : [ "libxkbcommon-x11-0", "libxkbcommon-x11" ]
 }
 
 def packageAliases( pkg ):
