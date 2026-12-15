@@ -9564,6 +9564,7 @@ FAILURE=1
 VERSION_INFO = "{26}"
 
 IS_WINDOWS = {10}
+IS_LINUX = {35}
 IS_FROZEN = True
 
 WORK_DIR = sys._MEIPASS
@@ -9770,7 +9771,17 @@ def toIwfArgs( wrapperArgs ):
         unpassthru = delimited.replace("'","`").replace("=","#")            
         args.append( '{33}="%s"' % (unpassthru,) )
         
+    # Linux has no shell to strip the quotes, so QtIFW would treat them as part of the value
+    if IS_LINUX: 
+        args = [ unquoteArg( a ) for a in args ]
+        
     return args
+
+def unquoteArg( arg ):
+    key, delimiter, value = arg.partition( "=" )
+    isQuoted = len(value) > 1 and value[0] == '"' and value[-1] == '"'
+    if delimiter and isQuoted: return key + delimiter + value[1:-1]
+    return arg
 
 def runInstaller():
     retCode=None
@@ -9849,6 +9860,7 @@ sys.exit( main() )
     , str(isStartMenu)                                      # {32}
     , _QtIfwScript.MAINTAIN_PASSTHRU_CMD_ARG                # {33}
     , util._REDIRECT_PATH_ENV_VAR_NAME                      # {34}
+    , util.IS_LINUX                                         # {35}
 )
 
 def __generateQtIfwInstallPyScript( installerPath, ifwScriptPath, 
